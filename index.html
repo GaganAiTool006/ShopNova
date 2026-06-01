@@ -219,44 +219,137 @@ nav{
 /* Hero Slider */
 .hero{
   position:relative;overflow:hidden;
-  background:linear-gradient(135deg,#1e1b4b 0%,#4c1d95 40%,#6d28d9 70%,#7c3aed 100%);
-  min-height:420px;display:flex;align-items:center;
+  background:linear-gradient(135deg,#0f0c29 0%,#24243e 40%,#302b63 70%,#1e1b4b 100%);
+  min-height:520px;display:flex;align-items:center;
 }
 .hero::before{
   content:'';position:absolute;inset:0;
-  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
-.hero-slides{display:flex;width:100%;height:100%;position:relative}
+.hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(124,58,237,.18) 0%,transparent 70%),
+             radial-gradient(ellipse 40% 60% at 15% 85%,rgba(236,72,153,.12) 0%,transparent 60%),
+             radial-gradient(ellipse 30% 50% at 50% 0%,rgba(99,102,241,.15) 0%,transparent 70%);
+}
+/* Animated floating orbs */
+.hero-orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
+.hero-orb-1{width:320px;height:320px;background:radial-gradient(circle,rgba(124,58,237,.22),transparent 70%);top:-80px;right:5%;animation:orbFloat1 8s ease-in-out infinite}
+.hero-orb-2{width:200px;height:200px;background:radial-gradient(circle,rgba(236,72,153,.16),transparent 70%);bottom:-40px;right:30%;animation:orbFloat2 6s ease-in-out infinite}
+.hero-orb-3{width:150px;height:150px;background:radial-gradient(circle,rgba(99,102,241,.2),transparent 70%);top:20%;left:5%;animation:orbFloat1 10s ease-in-out infinite reverse}
+@keyframes orbFloat1{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+@keyframes orbFloat2{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(20px) scale(.95)}}
+
+.hero-slides{display:flex;width:100%;height:100%;position:relative;z-index:1}
 .hero-slide{
-  flex:0 0 100%;padding:3rem 2rem;display:flex;align-items:center;gap:2rem;
-  position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;transition:opacity .6s;pointer-events:none;
+  flex:0 0 100%;
+  padding:3.5rem 3rem 4.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;
+  max-width:1200px;margin:0 auto;width:100%;
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  opacity:0;transform:translateX(30px);
+  transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;
 }
-.hero-slide.active{opacity:1;position:relative;pointer-events:auto}
-.hero-content{max-width:520px;color:#fff}
+.hero-slide.active{opacity:1;transform:translateX(0);position:relative;pointer-events:auto}
+.hero-content{max-width:480px;color:#fff;flex:1}
 .hero-tag{
-  display:inline-block;background:var(--acc);color:#111;
-  font-size:.72rem;font-weight:700;padding:.25rem .7rem;border-radius:6px;
-  text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:linear-gradient(135deg,rgba(251,191,36,1),rgba(245,158,11,1));
+  color:#111;font-size:.72rem;font-weight:800;padding:.3rem .85rem;border-radius:20px;
+  text-transform:uppercase;letter-spacing:1.2px;margin-bottom:1.25rem;
+  box-shadow:0 4px 12px rgba(251,191,36,.35);
 }
-.hero-title{font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;margin-bottom:.75rem}
-.hero-title em{font-style:normal;color:var(--acc2)}
-.hero-sub{color:rgba(255,255,255,.8);font-size:1rem;margin-bottom:1.75rem;line-height:1.6}
-.hero-ctas{display:flex;gap:.75rem;flex-wrap:wrap}
-.hero-visual{font-size:8rem;flex-shrink:0;animation:float 3s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-title{
+  font-family:var(--font-head);
+  font-size:clamp(2.2rem,4.5vw,3.4rem);
+  font-weight:900;line-height:1.08;
+  margin-bottom:.9rem;
+  text-shadow:0 2px 20px rgba(0,0,0,.3);
+  letter-spacing:-.02em;
+}
+.hero-title em{font-style:normal;color:var(--acc2);position:relative}
+.hero-sub{
+  color:rgba(255,255,255,.78);font-size:1.05rem;
+  margin-bottom:2rem;line-height:1.65;max-width:400px;
+}
+.hero-ctas{display:flex;gap:.85rem;flex-wrap:wrap}
+.hero-ctas .btn-acc{
+  box-shadow:0 8px 24px rgba(251,191,36,.35);
+  padding:.75rem 1.75rem;font-size:1rem;font-weight:700;
+  transition:all .25s;
+}
+.hero-ctas .btn-acc:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(251,191,36,.5)}
+.hero-ctas .btn-ghost{
+  background:rgba(255,255,255,.12);color:#fff;
+  border:1.5px solid rgba(255,255,255,.35);
+  padding:.75rem 1.5rem;font-size:1rem;font-weight:600;
+  backdrop-filter:blur(8px);border-radius:var(--radius);
+  cursor:pointer;transition:all .25s;
+}
+.hero-ctas .btn-ghost:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.6)}
+
+/* Hero Visual */
+.hero-visual{
+  flex-shrink:0;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  animation:float 4s ease-in-out infinite;
+}
+.hero-visual::before{
+  content:'';position:absolute;
+  width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,58,237,.35) 0%,transparent 70%);
+  filter:blur(24px);z-index:0;
+  animation:pulse 4s ease-in-out infinite;
+}
+.hero-visual svg{position:relative;z-index:1;width:300px;height:300px;filter:drop-shadow(0 20px 50px rgba(0,0,0,.4))}
+.hero-visual img{
+  position:relative;z-index:1;
+  width:280px;height:280px;object-fit:contain;
+  filter:drop-shadow(0 20px 50px rgba(0,0,0,.45));border-radius:20px;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+
+/* Dots */
 .hero-dots{
-  position:absolute;bottom:1.25rem;left:50%;transform:translateX(-50%);
-  display:flex;gap:.5rem;z-index:2;
+  position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);
+  display:flex;gap:.6rem;z-index:2;
 }
-.hero-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:all .2s}
-.hero-dot.active{background:#fff;width:24px;border-radius:4px}
-.hero-arrows{position:absolute;top:50%;transform:translateY(-50%);right:1.5rem;display:flex;flex-direction:column;gap:.5rem;z-index:2}
+.hero-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,.35);cursor:pointer;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  border:1.5px solid rgba(255,255,255,.2);
+}
+.hero-dot.active{background:#fff;width:28px;border-radius:4px;border-color:transparent}
+
+/* Arrows */
+.hero-arrows{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:100%;left:0;right:0;
+  display:flex;justify-content:space-between;
+  padding:0 1rem;z-index:2;pointer-events:none;
+}
 .hero-arr{
-  background:rgba(255,255,255,.2);color:#fff;border:none;
-  width:36px;height:36px;border-radius:50%;font-size:1rem;cursor:pointer;
-  transition:background .2s;
+  background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.25);
+  width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;
+  transition:all .25s;backdrop-filter:blur(8px);
+  pointer-events:auto;display:flex;align-items:center;justify-content:center;
 }
-.hero-arr:hover{background:rgba(255,255,255,.35)}
+.hero-arr:hover{background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.5);transform:scale(1.1)}
+
+/* Progress bar */
+.hero-progress{
+  position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:rgba(255,255,255,.1);z-index:2;
+}
+.hero-progress-bar{
+  height:100%;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));
+  width:33.33%;transition:width .6s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 8px rgba(251,191,36,.6);
+}
 
 /* DEAL TICKER */
 .deal-ticker{
@@ -268,14 +361,36 @@ nav{
 .ticker-item{font-size:.82rem;font-weight:600;color:#111;white-space:nowrap;padding:.1rem .6rem;background:rgba(0,0,0,.1);border-radius:4px}
 
 /* CATEGORIES */
-.categories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:1rem}
+.categories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:1.2rem}
 .category-card{
-  background:var(--white);border:1px solid var(--border);border-radius:var(--radius2);
-  padding:1.25rem .75rem;text-align:center;cursor:pointer;transition:all .22s;
+  background:var(--white);border:1px solid var(--border);border-radius:16px;
+  padding:1.4rem .75rem 1rem;text-align:center;cursor:pointer;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;
+  box-shadow:0 2px 8px rgba(108,61,232,.06);
 }
-.category-card:hover{border-color:var(--p);transform:translateY(-3px);box-shadow:var(--shadow);background:var(--p-light)}
-.cat-icon{font-size:2rem;margin-bottom:.5rem}
-.cat-name{font-size:.78rem;font-weight:600;color:var(--text2)}
+.category-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(108,61,232,.07) 0%,rgba(255,255,255,0) 60%);
+  opacity:0;transition:opacity .3s;
+}
+.category-card:hover{
+  border-color:var(--p);
+  transform:translateY(-6px) scale(1.04);
+  box-shadow:0 16px 32px rgba(108,61,232,.18),0 4px 8px rgba(108,61,232,.1);
+  background:var(--p-light);
+}
+.category-card:hover::before{opacity:1}
+.cat-icon{
+  width:72px;height:72px;margin:0 auto .75rem;
+  display:flex;align-items:center;justify-content:center;
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,.18));
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+  transform-style:preserve-3d;
+}
+.category-card:hover .cat-icon{transform:translateY(-4px) rotate3d(1,.5,0,12deg) scale(1.08)}
+.cat-icon svg{width:72px;height:72px}
+.cat-name{font-size:.8rem;font-weight:700;color:var(--text2);letter-spacing:.01em}
 .category-card:hover .cat-name{color:var(--p)}
 
 /* DEAL CARDS */
@@ -539,12 +654,22 @@ footer{background:#111827;color:#d1d5db;padding:3rem 2rem 1.5rem}
   .nav-search select{display:none}
   .nav-bar{padding:.3rem 1rem}
   .section{padding:2rem 1rem}
-  .hero{min-height:320px}
-  .hero-slide{padding:2rem 1rem}
-  .hero-visual{display:none}
+  .hero{min-height:380px}
+  .hero-slide{padding:2.5rem 1.5rem;flex-direction:column;justify-content:center;text-align:center}
+  .hero-visual{width:180px;height:180px}
+  .hero-visual svg{width:180px;height:180px}
+  .hero-visual img{width:160px;height:160px}
+  .hero-visual::before{width:160px;height:160px}
+  .hero-ctas{justify-content:center}
+  .hero-arrows{padding:0 .5rem}
+  .hero-arr{width:36px;height:36px;font-size:.9rem}
+  .hero-content{max-width:100%}
+  .hero-sub{max-width:100%}
   .listing-layout{grid-template-columns:1fr;padding:1rem}
   .filters-panel{display:none}
-  .categories-grid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}
+  .categories-grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:.75rem}
+  .cat-icon{width:56px;height:56px}
+  .cat-icon svg{width:56px;height:56px}
   .footer-grid{grid-template-columns:1fr 1fr;gap:1.5rem}
   .detail-layout{padding:1rem}
   .cart-layout,.checkout-layout{padding:1rem}
@@ -631,7 +756,13 @@ footer{background:#111827;color:#d1d5db;padding:3rem 2rem 1.5rem}
 
   <!-- Hero Slider -->
   <div class="hero" id="hero">
+    <!-- Decorative orbs -->
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
     <div class="hero-slides">
+
+      <!-- Slide 0 — Electronics -->
       <div class="hero-slide active" id="slide-0">
         <div class="hero-content">
           <div class="hero-tag">⚡ Flash Sale — Ends Tonight</div>
@@ -639,11 +770,82 @@ footer{background:#111827;color:#d1d5db;padding:3rem 2rem 1.5rem}
           <p class="hero-sub">Shop the biggest deals on laptops, phones, tablets & accessories. Limited time only.</p>
           <div class="hero-ctas">
             <button class="btn btn-acc btn-lg" onclick="showPage('listing')">Shop Now →</button>
-            <button class="btn btn-lg" style="background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.4)">View All Deals</button>
+            <button class="btn-ghost" onclick="showPage('listing')">View All Deals</button>
           </div>
         </div>
-        <div class="hero-visual">💻</div>
+        <div class="hero-visual">
+          <svg viewBox="0 0 300 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="h0-lid" x1="20" y1="10" x2="280" y2="180" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1a1a2e"/>
+                <stop offset="1" stop-color="#16213e"/>
+              </linearGradient>
+              <linearGradient id="h0-screen" x1="30" y1="18" x2="270" y2="170" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#312e81"/>
+                <stop offset=".5" stop-color="#5b21b6"/>
+                <stop offset="1" stop-color="#7c3aed"/>
+              </linearGradient>
+              <linearGradient id="h0-base" x1="0" y1="190" x2="300" y2="220" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1f2937"/>
+                <stop offset="1" stop-color="#111827"/>
+              </linearGradient>
+              <linearGradient id="h0-shine" x1="20" y1="10" x2="120" y2="100" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffffff" stop-opacity=".2"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="h0-glow"><feGaussianBlur stdDeviation="12" result="b"/><feComposite in="SourceGraphic" in2="b" operator="over"/></filter>
+              <filter id="h0-shadow"><feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#7c3aed" flood-opacity=".45"/></filter>
+            </defs>
+            <!-- Glow halo -->
+            <ellipse cx="150" cy="215" rx="110" ry="18" fill="#7c3aed" opacity=".25" filter="url(#h0-glow)"/>
+            <!-- Lid -->
+            <rect x="18" y="10" width="264" height="180" rx="12" fill="url(#h0-lid)" filter="url(#h0-shadow)"/>
+            <!-- Screen -->
+            <rect x="28" y="20" width="244" height="160" rx="8" fill="url(#h0-screen)"/>
+            <!-- Shine -->
+            <rect x="18" y="10" width="132" height="180" rx="12" fill="url(#h0-shine)"/>
+            <!-- Screen UI mockup -->
+            <rect x="36" y="28" width="228" height="14" rx="4" fill="rgba(255,255,255,.1)"/>
+            <circle cx="42" cy="35" r="3.5" fill="#ff5f57" opacity=".8"/>
+            <circle cx="54" cy="35" r="3.5" fill="#febc2e" opacity=".8"/>
+            <circle cx="66" cy="35" r="3.5" fill="#28c840" opacity=".8"/>
+            <!-- Left sidebar -->
+            <rect x="36" y="48" width="52" height="124" rx="5" fill="rgba(0,0,0,.25)"/>
+            <rect x="42" y="56" width="40" height="6" rx="2" fill="rgba(255,255,255,.2)"/>
+            <rect x="42" y="68" width="32" height="5" rx="2" fill="rgba(255,255,255,.1)"/>
+            <rect x="42" y="79" width="36" height="5" rx="2" fill="rgba(255,255,255,.1)"/>
+            <rect x="42" y="90" width="28" height="5" rx="2" fill="rgba(255,255,255,.08)"/>
+            <!-- Main area -->
+            <rect x="94" y="48" width="170" height="56" rx="5" fill="rgba(255,255,255,.06)"/>
+            <rect x="100" y="55" width="80" height="8" rx="3" fill="#f59e0b" opacity=".9"/>
+            <rect x="100" y="69" width="140" height="5" rx="2" fill="rgba(255,255,255,.2)"/>
+            <rect x="100" y="80" width="110" height="5" rx="2" fill="rgba(255,255,255,.12)"/>
+            <!-- Cards row -->
+            <rect x="94" y="112" width="50" height="55" rx="6" fill="rgba(124,58,237,.45)"/>
+            <rect x="152" y="112" width="50" height="55" rx="6" fill="rgba(236,72,153,.3)"/>
+            <rect x="210" y="112" width="54" height="55" rx="6" fill="rgba(99,102,241,.35)"/>
+            <rect x="99" y="118" width="40" height="28" rx="3" fill="rgba(255,255,255,.12)"/>
+            <rect x="157" y="118" width="40" height="28" rx="3" fill="rgba(255,255,255,.08)"/>
+            <rect x="215" y="118" width="44" height="28" rx="3" fill="rgba(255,255,255,.08)"/>
+            <rect x="99" y="151" width="28" height="5" rx="2" fill="rgba(255,255,255,.3)"/>
+            <rect x="157" y="151" width="28" height="5" rx="2" fill="rgba(255,255,255,.25)"/>
+            <rect x="215" y="151" width="32" height="5" rx="2" fill="rgba(255,255,255,.2)"/>
+            <!-- Hinge -->
+            <rect x="10" y="188" width="280" height="10" rx="4" fill="#0f172a"/>
+            <!-- Base -->
+            <rect x="5" y="196" width="290" height="14" rx="7" fill="url(#h0-base)" filter="url(#h0-shadow)"/>
+            <!-- Keyboard detail -->
+            <rect x="20" y="200" width="260" height="7" rx="2" fill="rgba(255,255,255,.04)"/>
+            <!-- Trackpad -->
+            <rect x="110" y="200" width="80" height="7" rx="3" fill="rgba(255,255,255,.07)"/>
+            <!-- Logo emblem on lid -->
+            <circle cx="150" cy="104" r="14" fill="rgba(255,255,255,.06)"/>
+            <text x="150" y="109" text-anchor="middle" fill="rgba(255,255,255,.25)" font-size="14" font-family="monospace">SN</text>
+          </svg>
+        </div>
       </div>
+
+      <!-- Slide 1 — Fashion -->
       <div class="hero-slide" id="slide-1">
         <div class="hero-content">
           <div class="hero-tag">🆕 New Season Collection</div>
@@ -651,10 +853,76 @@ footer{background:#111827;color:#d1d5db;padding:3rem 2rem 1.5rem}
           <p class="hero-sub">Discover the latest fashion trends. Premium brands at incredible prices this season.</p>
           <div class="hero-ctas">
             <button class="btn btn-acc btn-lg" onclick="showPage('listing')">Explore Fashion →</button>
+            <button class="btn-ghost" onclick="showPage('listing')">See Lookbook</button>
           </div>
         </div>
-        <div class="hero-visual">👗</div>
+        <div class="hero-visual">
+          <svg viewBox="0 0 280 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="h1-bag" x1="30" y1="80" x2="250" y2="280" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#be185d"/>
+                <stop offset=".5" stop-color="#db2777"/>
+                <stop offset="1" stop-color="#9d174d"/>
+              </linearGradient>
+              <linearGradient id="h1-handle" x1="90" y1="30" x2="190" y2="90" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fbbf24"/>
+                <stop offset="1" stop-color="#d97706"/>
+              </linearGradient>
+              <linearGradient id="h1-shine" x1="30" y1="80" x2="140" y2="200" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffffff" stop-opacity=".3"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="h1-tag" x1="190" y1="120" x2="250" y2="160" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fef3c7"/>
+                <stop offset="1" stop-color="#fde68a"/>
+              </linearGradient>
+              <filter id="h1-shadow"><feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#db2777" flood-opacity=".4"/></filter>
+              <filter id="h1-glow"><feGaussianBlur stdDeviation="14" result="b"/><feComposite in="SourceGraphic" in2="b" operator="over"/></filter>
+            </defs>
+            <!-- Glow -->
+            <ellipse cx="140" cy="270" rx="90" ry="16" fill="#db2777" opacity=".22" filter="url(#h1-glow)"/>
+            <!-- Handle left -->
+            <path d="M82 88 C82 54 98 38 140 38 C182 38 198 54 198 88" stroke="url(#h1-handle)" stroke-width="11" fill="none" stroke-linecap="round" filter="url(#h1-shadow)"/>
+            <!-- Handle shadow -->
+            <path d="M82 88 C82 54 98 38 140 38 C182 38 198 54 198 88" stroke="rgba(0,0,0,.2)" stroke-width="11" fill="none" stroke-linecap="round" transform="translate(3,5)"/>
+            <!-- Bag body -->
+            <rect x="28" y="84" width="224" height="188" rx="20" fill="url(#h1-bag)" filter="url(#h1-shadow)"/>
+            <!-- Shine overlay -->
+            <rect x="28" y="84" width="112" height="188" rx="20" fill="url(#h1-shine)"/>
+            <!-- Top fold detail -->
+            <rect x="28" y="84" width="224" height="28" rx="20" fill="rgba(0,0,0,.15)"/>
+            <rect x="28" y="99" width="224" height="13" fill="rgba(0,0,0,.1)"/>
+            <!-- Center emblem circle -->
+            <circle cx="140" cy="182" r="46" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+            <circle cx="140" cy="182" r="34" fill="rgba(255,255,255,.08)"/>
+            <!-- Brand monogram -->
+            <text x="140" y="196" text-anchor="middle" fill="rgba(255,255,255,.9)" font-size="30" font-weight="900" font-family="Georgia,serif">SN</text>
+            <!-- Price tag -->
+            <rect x="185" y="118" width="56" height="32" rx="8" fill="url(#h1-tag)"/>
+            <rect x="185" y="114" width="4" height="8" rx="2" fill="#d97706"/>
+            <text x="213" y="133" text-anchor="middle" fill="#92400e" font-size="9" font-weight="800" font-family="sans-serif">SALE</text>
+            <text x="213" y="144" text-anchor="middle" fill="#92400e" font-size="10" font-weight="900" font-family="sans-serif">50%</text>
+            <!-- Bottom stripe detail -->
+            <rect x="50" y="248" width="180" height="5" rx="2.5" fill="rgba(255,255,255,.12)"/>
+            <!-- Sparkle 1 -->
+            <g transform="translate(48,108)" opacity=".8">
+              <line x1="0" y1="-8" x2="0" y2="8" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+              <line x1="-8" y1="0" x2="8" y2="0" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <!-- Sparkle 2 -->
+            <g transform="translate(232,220)" opacity=".6">
+              <line x1="0" y1="-6" x2="0" y2="6" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="-6" y1="0" x2="6" y2="0" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <!-- Stars scattered -->
+            <circle cx="52" cy="220" r="3" fill="#fbbf24" opacity=".5"/>
+            <circle cx="230" cy="108" r="2.5" fill="#f9a8d4" opacity=".6"/>
+            <circle cx="60" cy="250" r="2" fill="#fff" opacity=".3"/>
+          </svg>
+        </div>
       </div>
+
+      <!-- Slide 2 — Home -->
       <div class="hero-slide" id="slide-2">
         <div class="hero-content">
           <div class="hero-tag">🏠 Home Makeover Sale</div>
@@ -662,10 +930,108 @@ footer{background:#111827;color:#d1d5db;padding:3rem 2rem 1.5rem}
           <p class="hero-sub">Premium home décor, furniture & appliances. Free delivery on orders above ₹999.</p>
           <div class="hero-ctas">
             <button class="btn btn-acc btn-lg" onclick="showPage('listing')">Shop Home →</button>
+            <button class="btn-ghost" onclick="showPage('listing')">View Collection</button>
           </div>
         </div>
-        <div class="hero-visual">🛋️</div>
+        <div class="hero-visual">
+          <svg viewBox="0 0 300 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="h2-sofa" x1="10" y1="80" x2="290" y2="230" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#065f46"/>
+                <stop offset=".5" stop-color="#059669"/>
+                <stop offset="1" stop-color="#047857"/>
+              </linearGradient>
+              <linearGradient id="h2-cushion1" x1="30" y1="80" x2="130" y2="180" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10b981"/>
+                <stop offset="1" stop-color="#059669"/>
+              </linearGradient>
+              <linearGradient id="h2-cushion2" x1="170" y1="80" x2="270" y2="180" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10b981"/>
+                <stop offset="1" stop-color="#059669"/>
+              </linearGradient>
+              <linearGradient id="h2-floor" x1="0" y1="220" x2="300" y2="260" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1e3a2f"/>
+                <stop offset="1" stop-color="#0d2318"/>
+              </linearGradient>
+              <linearGradient id="h2-wall" x1="0" y1="0" x2="0" y2="220" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1a1a2e" stop-opacity=".4"/>
+                <stop offset="1" stop-color="#1a1a2e" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="h2-pillow" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                <stop stop-color="#fbbf24"/>
+                <stop offset="1" stop-color="#d97706"/>
+              </linearGradient>
+              <filter id="h2-shadow"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#059669" flood-opacity=".4"/></filter>
+              <filter id="h2-glow"><feGaussianBlur stdDeviation="12" result="b"/><feComposite in="SourceGraphic" in2="b" operator="over"/></filter>
+            </defs>
+            <!-- Floor shadow -->
+            <ellipse cx="150" cy="238" rx="120" ry="14" fill="#059669" opacity=".2" filter="url(#h2-glow)"/>
+            <!-- Wall/background decoration - painting -->
+            <rect x="95" y="10" width="110" height="72" rx="6" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+            <rect x="100" y="15" width="100" height="62" rx="4" fill="rgba(16,185,129,.12)"/>
+            <!-- Abstract art in painting -->
+            <ellipse cx="130" cy="46" rx="16" ry="18" fill="rgba(16,185,129,.3)"/>
+            <ellipse cx="160" cy="40" rx="12" ry="14" fill="rgba(251,191,36,.2)"/>
+            <ellipse cx="150" cy="58" rx="10" ry="10" fill="rgba(236,72,153,.2)"/>
+            <!-- Plant left -->
+            <rect x="20" y="170" width="18" height="36" rx="4" fill="#1a3a2a"/>
+            <ellipse cx="29" cy="145" rx="22" ry="28" fill="#065f46"/>
+            <ellipse cx="29" cy="138" rx="16" ry="20" fill="#059669"/>
+            <ellipse cx="20" cy="155" rx="10" ry="14" fill="#047857"/>
+            <ellipse cx="38" cy="150" rx="10" ry="14" fill="#065f46"/>
+            <!-- Sofa base/body -->
+            <rect x="22" y="128" width="256" height="90" rx="22" fill="url(#h2-sofa)" filter="url(#h2-shadow)"/>
+            <!-- Sofa back top -->
+            <rect x="22" y="128" width="256" height="44" rx="22" fill="rgba(255,255,255,.08)"/>
+            <rect x="22" y="150" width="256" height="22" fill="rgba(255,255,255,.04)"/>
+            <!-- Left cushion -->
+            <rect x="32" y="138" width="108" height="60" rx="14" fill="url(#h2-cushion1)"/>
+            <rect x="32" y="138" width="54" height="60" rx="14" fill="rgba(255,255,255,.12)"/>
+            <!-- Cushion crease line -->
+            <line x1="86" y1="140" x2="86" y2="196" stroke="rgba(0,0,0,.15)" stroke-width="2"/>
+            <!-- Right cushion -->
+            <rect x="160" y="138" width="108" height="60" rx="14" fill="url(#h2-cushion2)"/>
+            <rect x="160" y="138" width="54" height="60" rx="14" fill="rgba(255,255,255,.1)"/>
+            <line x1="214" y1="140" x2="214" y2="196" stroke="rgba(0,0,0,.15)" stroke-width="2"/>
+            <!-- Left armrest -->
+            <rect x="10" y="148" width="32" height="70" rx="14" fill="#047857"/>
+            <rect x="10" y="148" width="16" height="70" rx="14" fill="rgba(255,255,255,.12)"/>
+            <!-- Right armrest -->
+            <rect x="258" y="148" width="32" height="70" rx="14" fill="#047857"/>
+            <rect x="258" y="148" width="16" height="70" rx="14" fill="rgba(255,255,255,.08)"/>
+            <!-- Decorative pillow center-left -->
+            <rect x="100" y="152" width="46" height="38" rx="10" fill="#fbbf24"/>
+            <rect x="100" y="152" width="23" height="38" rx="10" fill="#f59e0b"/>
+            <circle cx="123" cy="171" r="8" fill="rgba(255,255,255,.25)"/>
+            <!-- Decorative pillow center-right -->
+            <rect x="154" y="158" width="38" height="30" rx="9" fill="#c7d2fe"/>
+            <rect x="154" y="158" width="19" height="30" rx="9" fill="rgba(255,255,255,.3)"/>
+            <!-- Sofa legs -->
+            <rect x="44" y="214" width="14" height="22" rx="4" fill="#033d2a"/>
+            <rect x="242" y="214" width="14" height="22" rx="4" fill="#033d2a"/>
+            <rect x="105" y="214" width="10" height="18" rx="3" fill="#033d2a"/>
+            <rect x="185" y="214" width="10" height="18" rx="3" fill="#033d2a"/>
+            <!-- Floor -->
+            <rect x="0" y="232" width="300" height="28" rx="0" fill="url(#h2-floor)" opacity=".7"/>
+            <!-- Floor reflection -->
+            <rect x="22" y="232" width="256" height="8" rx="0" fill="rgba(16,185,129,.08)"/>
+            <!-- Lamp right -->
+            <rect x="252" y="70" width="6" height="100" rx="3" fill="#374151"/>
+            <ellipse cx="255" cy="68" rx="22" ry="14" fill="rgba(251,191,36,.15)" stroke="rgba(251,191,36,.3)" stroke-width="1.5"/>
+            <circle cx="255" cy="62" r="6" fill="#fbbf24" opacity=".8"/>
+            <!-- Lamp glow -->
+            <ellipse cx="255" cy="80" rx="20" ry="30" fill="#fbbf24" opacity=".06"/>
+            <!-- Sparkle -->
+            <g transform="translate(75,100)" opacity=".7">
+              <line x1="0" y1="-7" x2="0" y2="7" stroke="#10b981" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="-7" y1="0" x2="7" y2="0" stroke="#10b981" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <circle cx="228" cy="100" r="3" fill="#fbbf24" opacity=".5"/>
+            <circle cx="68" cy="118" r="2.5" fill="#a7f3d0" opacity=".4"/>
+          </svg>
+        </div>
       </div>
+
     </div>
     <div class="hero-dots">
       <div class="hero-dot active" onclick="goSlide(0)"></div>
@@ -673,8 +1039,11 @@ footer{background:#111827;color:#d1d5db;padding:3rem 2rem 1.5rem}
       <div class="hero-dot" onclick="goSlide(2)"></div>
     </div>
     <div class="hero-arrows">
-      <button class="hero-arr" onclick="goSlide((currentSlide+2)%3)">▲</button>
-      <button class="hero-arr" onclick="goSlide((currentSlide+1)%3)">▼</button>
+      <button class="hero-arr" onclick="goSlide((currentSlide+2)%3)">&#8592;</button>
+      <button class="hero-arr" onclick="goSlide((currentSlide+1)%3)">&#8594;</button>
+    </div>
+    <div class="hero-progress">
+      <div class="hero-progress-bar" id="heroProgressBar"></div>
     </div>
   </div>
 
@@ -687,18 +1056,319 @@ footer{background:#111827;color:#d1d5db;padding:3rem 2rem 1.5rem}
       </div>
     </div>
     <div class="categories-grid">
-      <div class="category-card" onclick="showPage('listing')"><div class="cat-icon">📱</div><div class="cat-name">Electronics</div></div>
-      <div class="category-card" onclick="showPage('listing')"><div class="cat-icon">👕</div><div class="cat-name">Fashion</div></div>
-      <div class="category-card" onclick="showPage('listing')"><div class="cat-icon">🏠</div><div class="cat-name">Home</div></div>
-      <div class="category-card" onclick="showPage('listing')"><div class="cat-icon">⚽</div><div class="cat-name">Sports</div></div>
-      <div class="category-card" onclick="showPage('listing')"><div class="cat-icon">📚</div><div class="cat-name">Books</div></div>
-      <div class="category-card" onclick="showPage('listing')"><div class="cat-icon">🎮</div><div class="cat-name">Gaming</div></div>
-      <div class="category-card" onclick="showPage('listing')"><div class="cat-icon">💄</div><div class="cat-name">Beauty</div></div>
-      <div class="category-card" onclick="showPage('listing')"><div class="cat-icon">🍕</div><div class="cat-name">Grocery</div></div>
-      <div class="category-card" onclick="showPage('listing')"><div class="cat-icon">🚗</div><div class="cat-name">Automotive</div></div>
-      <div class="category-card" onclick="showPage('listing')"><div class="cat-icon">👶</div><div class="cat-name">Baby</div></div>
-      <div class="category-card" onclick="showPage('listing')"><div class="cat-icon">🐾</div><div class="cat-name">Pet Supplies</div></div>
-      <div class="category-card" onclick="showPage('listing')"><div class="cat-icon">🎵</div><div class="cat-name">Music</div></div>
+      <!-- Electronics -->
+      <div class="category-card" onclick="showPage('listing')">
+        <div class="cat-icon"><svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="phone-body" x1="14" y1="8" x2="58" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#1a1a2e"/><stop offset="1" stop-color="#16213e"/></linearGradient>
+            <linearGradient id="phone-screen" x1="20" y1="16" x2="52" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#0f3460"/><stop offset=".5" stop-color="#533483"/><stop offset="1" stop-color="#e94560"/></linearGradient>
+            <linearGradient id="phone-shine" x1="14" y1="8" x2="28" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+            <filter id="phone-shadow"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#6c3de8" flood-opacity=".4"/></filter>
+          </defs>
+          <rect x="14" y="6" width="44" height="60" rx="8" fill="url(#phone-body)" filter="url(#phone-shadow)"/>
+          <rect x="18" y="14" width="36" height="44" rx="4" fill="url(#phone-screen)"/>
+          <rect x="14" y="6" width="22" height="60" rx="8" fill="url(#phone-shine)" opacity=".5"/>
+          <rect x="30" y="11" width="12" height="3" rx="1.5" fill="#ffffff" opacity=".3"/>
+          <circle cx="36" cy="60.5" r="2.5" fill="#ffffff" opacity=".3"/>
+          <!-- App icons on screen -->
+          <rect x="22" y="20" width="8" height="8" rx="2" fill="#ff6b6b" opacity=".9"/>
+          <rect x="32" y="20" width="8" height="8" rx="2" fill="#4ecdc4" opacity=".9"/>
+          <rect x="42" y="20" width="8" height="8" rx="2" fill="#45b7d1" opacity=".9"/>
+          <rect x="22" y="30" width="8" height="8" rx="2" fill="#f9ca24" opacity=".9"/>
+          <rect x="32" y="30" width="8" height="8" rx="2" fill="#6c5ce7" opacity=".9"/>
+          <rect x="42" y="30" width="8" height="8" rx="2" fill="#fd9644" opacity=".9"/>
+          <rect x="22" y="40" width="28" height="4" rx="2" fill="#ffffff" opacity=".15"/>
+          <rect x="22" y="46" width="20" height="4" rx="2" fill="#ffffff" opacity=".1"/>
+        </svg></div>
+        <div class="cat-name">Electronics</div>
+      </div>
+      <!-- Fashion -->
+      <div class="category-card" onclick="showPage('listing')">
+        <div class="cat-icon"><svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="shirt-g" x1="8" y1="10" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#f093fb"/><stop offset="1" stop-color="#f5576c"/></linearGradient>
+            <linearGradient id="shirt-dark" x1="8" y1="10" x2="36" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#c0392b" stop-opacity=".4"/><stop offset="1" stop-color="#c0392b" stop-opacity=".0"/></linearGradient>
+            <filter id="shirt-shadow"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#f5576c" flood-opacity=".45"/></filter>
+          </defs>
+          <path d="M8 20L20 10L28 18C28 18 30 24 36 24C42 24 44 18 44 18L52 10L64 20L56 32H48V62H24V32H16L8 20Z" fill="url(#shirt-g)" filter="url(#shirt-shadow)"/>
+          <path d="M8 20L20 10L28 18C28 18 30 24 36 24L36 62H24V32H16L8 20Z" fill="url(#shirt-dark)"/>
+          <!-- Collar highlight -->
+          <path d="M28 18C28 18 30 24 36 24C42 24 44 18 44 18" stroke="#ffffff" stroke-width="1.5" stroke-opacity=".4" fill="none"/>
+          <!-- Sleeve highlight -->
+          <path d="M9 21L16 30" stroke="#ffffff" stroke-width="2" stroke-opacity=".3" stroke-linecap="round"/>
+          <path d="M63 21L56 30" stroke="#ffffff" stroke-width="2" stroke-opacity=".3" stroke-linecap="round"/>
+        </svg></div>
+        <div class="cat-name">Fashion</div>
+      </div>
+      <!-- Home -->
+      <div class="category-card" onclick="showPage('listing')">
+        <div class="cat-icon"><svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="house-roof" x1="10" y1="10" x2="62" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#f7971e"/><stop offset="1" stop-color="#ffd200"/></linearGradient>
+            <linearGradient id="house-wall" x1="12" y1="36" x2="60" y2="66" gradientUnits="userSpaceOnUse"><stop stop-color="#e0e7ff"/><stop offset="1" stop-color="#c7d2fe"/></linearGradient>
+            <linearGradient id="house-side" x1="50" y1="36" x2="62" y2="66" gradientUnits="userSpaceOnUse"><stop stop-color="#a5b4fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+            <filter id="house-shadow"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#f7971e" flood-opacity=".4"/></filter>
+          </defs>
+          <!-- Roof -->
+          <polygon points="36,8 8,36 64,36" fill="url(#house-roof)" filter="url(#house-shadow)"/>
+          <polygon points="36,8 20,36 8,36" fill="#e08b0a" opacity=".3"/>
+          <!-- Walls -->
+          <rect x="14" y="36" width="44" height="28" fill="url(#house-wall)"/>
+          <polygon points="58,36 64,36 64,54 58,54" fill="url(#house-side)"/>
+          <!-- Door -->
+          <rect x="30" y="48" width="12" height="16" rx="6" fill="#7c3aed"/>
+          <circle cx="40" cy="56" r="1.5" fill="#ffd200"/>
+          <!-- Windows -->
+          <rect x="17" y="42" width="10" height="9" rx="2" fill="#7dd3fc"/>
+          <line x1="22" y1="42" x2="22" y2="51" stroke="#ffffff" stroke-width="1" stroke-opacity=".7"/>
+          <line x1="17" y1="46.5" x2="27" y2="46.5" stroke="#ffffff" stroke-width="1" stroke-opacity=".7"/>
+          <rect x="45" y="42" width="10" height="9" rx="2" fill="#7dd3fc"/>
+          <line x1="50" y1="42" x2="50" y2="51" stroke="#ffffff" stroke-width="1" stroke-opacity=".7"/>
+          <line x1="45" y1="46.5" x2="55" y2="46.5" stroke="#ffffff" stroke-width="1" stroke-opacity=".7"/>
+        </svg></div>
+        <div class="cat-name">Home</div>
+      </div>
+      <!-- Sports -->
+      <div class="category-card" onclick="showPage('listing')">
+        <div class="cat-icon"><svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ball-g" x1="10" y1="10" x2="62" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e0e0e0"/></linearGradient>
+            <filter id="ball-shadow"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#333" flood-opacity=".35"/></filter>
+          </defs>
+          <circle cx="36" cy="36" r="28" fill="url(#ball-g)" filter="url(#ball-shadow)"/>
+          <!-- Soccer pentagon pattern -->
+          <polygon points="36,14 28,20 30,30 36,32 42,30 44,20" fill="#222" opacity=".85"/>
+          <polygon points="14,30 20,24 28,28 28,38 20,42" fill="#222" opacity=".85"/>
+          <polygon points="58,30 52,24 44,28 44,38 52,42" fill="#222" opacity=".85"/>
+          <polygon points="20,50 24,42 30,42 36,50 30,58" fill="#222" opacity=".85"/>
+          <polygon points="52,50 48,42 42,42 36,50 42,58" fill="#222" opacity=".85"/>
+          <!-- Shine -->
+          <ellipse cx="28" cy="22" rx="7" ry="5" fill="#ffffff" opacity=".45" transform="rotate(-20 28 22)"/>
+        </svg></div>
+        <div class="cat-name">Sports</div>
+      </div>
+      <!-- Books -->
+      <div class="category-card" onclick="showPage('listing')">
+        <div class="cat-icon"><svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="book-shadow"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#6c3de8" flood-opacity=".35"/></filter>
+          </defs>
+          <!-- Book 3 (back) -->
+          <rect x="20" y="12" width="34" height="48" rx="3" fill="#10b981" filter="url(#book-shadow)"/>
+          <rect x="20" y="12" width="6" height="48" rx="3" fill="#059669"/>
+          <rect x="28" y="20" width="20" height="3" rx="1.5" fill="#ffffff" opacity=".4"/>
+          <rect x="28" y="26" width="16" height="2" rx="1" fill="#ffffff" opacity=".25"/>
+          <!-- Book 2 (middle) -->
+          <rect x="14" y="18" width="34" height="46" rx="3" fill="#f59e0b"/>
+          <rect x="14" y="18" width="6" height="46" rx="3" fill="#d97706"/>
+          <rect x="22" y="26" width="20" height="3" rx="1.5" fill="#ffffff" opacity=".4"/>
+          <rect x="22" y="32" width="15" height="2" rx="1" fill="#ffffff" opacity=".25"/>
+          <!-- Book 1 (front) -->
+          <rect x="8" y="24" width="34" height="44" rx="3" fill="#6c3de8"/>
+          <rect x="8" y="24" width="6" height="44" rx="3" fill="#4c1d95"/>
+          <rect x="17" y="32" width="20" height="3" rx="1.5" fill="#ffffff" opacity=".45"/>
+          <rect x="17" y="38" width="18" height="2" rx="1" fill="#ffffff" opacity=".3"/>
+          <rect x="17" y="43" width="14" height="2" rx="1" fill="#ffffff" opacity=".2"/>
+          <rect x="17" y="48" width="16" height="2" rx="1" fill="#ffffff" opacity=".2"/>
+        </svg></div>
+        <div class="cat-name">Books</div>
+      </div>
+      <!-- Gaming -->
+      <div class="category-card" onclick="showPage('listing')">
+        <div class="cat-icon"><svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ctrl-g" x1="6" y1="22" x2="66" y2="54" gradientUnits="userSpaceOnUse"><stop stop-color="#1e1b4b"/><stop offset="1" stop-color="#312e81"/></linearGradient>
+            <filter id="ctrl-shadow"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#6c3de8" flood-opacity=".5"/></filter>
+          </defs>
+          <!-- Controller body -->
+          <path d="M6 36C6 28 12 22 20 22H52C60 22 66 28 66 36C66 44 60 50 52 54L44 58H28L20 54C12 50 6 44 6 36Z" fill="url(#ctrl-g)" filter="url(#ctrl-shadow)"/>
+          <!-- Left grip -->
+          <path d="M6 36C6 44 10 50 16 54L20 54C14 50 10 44 10 38Z" fill="#ffffff" opacity=".05"/>
+          <!-- D-pad -->
+          <rect x="16" y="33" width="12" height="6" rx="2" fill="#4f46e5"/>
+          <rect x="19" y="30" width="6" height="12" rx="2" fill="#4f46e5"/>
+          <!-- Buttons -->
+          <circle cx="52" cy="32" r="4" fill="#ef4444"/>
+          <circle cx="58" cy="38" r="4" fill="#f59e0b"/>
+          <circle cx="46" cy="38" r="4" fill="#3b82f6"/>
+          <circle cx="52" cy="44" r="4" fill="#22c55e"/>
+          <!-- Letters on buttons -->
+          <text x="50.5" y="33.5" font-size="4.5" fill="white" font-family="sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">▲</text>
+          <!-- Joysticks -->
+          <circle cx="24" cy="44" r="5" fill="#6d28d9" stroke="#4c1d95" stroke-width="1.5"/>
+          <circle cx="44" cy="32" r="5" fill="#6d28d9" stroke="#4c1d95" stroke-width="1.5"/>
+          <circle cx="24" cy="44" r="2" fill="#4c1d95"/>
+          <circle cx="44" cy="32" r="2" fill="#4c1d95"/>
+          <!-- Center buttons -->
+          <rect x="31" y="34" width="5" height="4" rx="2" fill="#4f46e5" opacity=".6"/>
+          <rect x="36" y="34" width="5" height="4" rx="2" fill="#4f46e5" opacity=".6"/>
+        </svg></div>
+        <div class="cat-name">Gaming</div>
+      </div>
+      <!-- Beauty -->
+      <div class="category-card" onclick="showPage('listing')">
+        <div class="cat-icon"><svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lip-tube" x1="28" y1="8" x2="44" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#c0392b"/><stop offset="1" stop-color="#e74c3c"/></linearGradient>
+            <linearGradient id="lip-cap" x1="26" y1="8" x2="46" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd6cc"/><stop offset="1" stop-color="#ffb3a7"/></linearGradient>
+            <filter id="lip-shadow"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#e74c3c" flood-opacity=".4"/></filter>
+          </defs>
+          <!-- Tube body -->
+          <rect x="28" y="32" width="16" height="32" rx="4" fill="url(#lip-tube)" filter="url(#lip-shadow)"/>
+          <!-- Gold band -->
+          <rect x="27" y="28" width="18" height="6" rx="2" fill="#f59e0b"/>
+          <!-- Bullet/lipstick -->
+          <path d="M30 10C30 10 28 20 28 28H44C44 20 42 10 42 10L36 6Z" fill="#c0392b"/>
+          <path d="M36 6L42 10C42 10 44 18 44 28H38V8Z" fill="#a93226"/>
+          <!-- Shine on lipstick -->
+          <path d="M31 12C31 12 30 18 30 24" stroke="#ffffff" stroke-width="2" stroke-opacity=".35" stroke-linecap="round"/>
+          <!-- Shine on tube -->
+          <rect x="29" y="33" width="4" height="28" rx="2" fill="#ffffff" opacity=".12"/>
+          <!-- Label -->
+          <rect x="30" y="42" width="12" height="14" rx="1" fill="#ffffff" opacity=".1"/>
+          <rect x="32" y="45" width="8" height="1.5" rx=".75" fill="#ffffff" opacity=".4"/>
+          <rect x="33" y="48" width="6" height="1.5" rx=".75" fill="#ffffff" opacity=".3"/>
+        </svg></div>
+        <div class="cat-name">Beauty</div>
+      </div>
+      <!-- Grocery -->
+      <div class="category-card" onclick="showPage('listing')">
+        <div class="cat-icon"><svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="basket-g" x1="10" y1="30" x2="62" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#d97706"/><stop offset="1" stop-color="#92400e"/></linearGradient>
+            <filter id="basket-shadow"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#d97706" flood-opacity=".4"/></filter>
+          </defs>
+          <!-- Apple -->
+          <circle cx="28" cy="18" r="9" fill="#ef4444"/>
+          <path d="M28 10C28 10 32 6 36 10" stroke="#16a34a" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <ellipse cx="24" cy="15" rx="3" ry="4" fill="#ffffff" opacity=".3" transform="rotate(-20 24 15)"/>
+          <!-- Banana -->
+          <path d="M38 22C38 22 50 14 54 20C58 26 50 32 44 30" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <!-- Basket -->
+          <path d="M10 38L14 62H58L62 38Z" fill="url(#basket-g)" filter="url(#basket-shadow)"/>
+          <!-- Basket weave lines -->
+          <line x1="18" y1="38" x2="14" y2="62" stroke="#92400e" stroke-width="1.5" stroke-opacity=".6"/>
+          <line x1="26" y1="38" x2="22" y2="62" stroke="#92400e" stroke-width="1.5" stroke-opacity=".6"/>
+          <line x1="36" y1="38" x2="36" y2="62" stroke="#92400e" stroke-width="1.5" stroke-opacity=".6"/>
+          <line x1="46" y1="38" x2="50" y2="62" stroke="#92400e" stroke-width="1.5" stroke-opacity=".6"/>
+          <line x1="54" y1="38" x2="58" y2="62" stroke="#92400e" stroke-width="1.5" stroke-opacity=".6"/>
+          <line x1="10" y1="46" x2="62" y2="46" stroke="#92400e" stroke-width="1.5" stroke-opacity=".6"/>
+          <line x1="11" y1="54" x2="61" y2="54" stroke="#92400e" stroke-width="1.5" stroke-opacity=".6"/>
+          <!-- Handle -->
+          <path d="M20 38C20 38 20 28 36 28C52 28 52 38 52 38" stroke="#d97706" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg></div>
+        <div class="cat-name">Grocery</div>
+      </div>
+      <!-- Automotive -->
+      <div class="category-card" onclick="showPage('listing')">
+        <div class="cat-icon"><svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="car-body" x1="6" y1="28" x2="66" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+            <linearGradient id="car-roof" x1="18" y1="20" x2="54" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+            <filter id="car-shadow"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1d4ed8" flood-opacity=".4"/></filter>
+          </defs>
+          <!-- Car body -->
+          <rect x="6" y="36" width="60" height="22" rx="6" fill="url(#car-body)" filter="url(#car-shadow)"/>
+          <!-- Car roof/cabin -->
+          <path d="M18 36L24 20H48L54 36Z" fill="url(#car-roof)"/>
+          <!-- Windows -->
+          <path d="M26 22L22 34H34V22Z" fill="#bae6fd" opacity=".9"/>
+          <path d="M46 22L50 34H38V22Z" fill="#bae6fd" opacity=".9"/>
+          <rect x="35" y="22" width="2" height="12" fill="#3b82f6" opacity=".5"/>
+          <!-- Headlights -->
+          <rect x="8" y="40" width="10" height="6" rx="3" fill="#fef08a"/>
+          <rect x="54" y="40" width="10" height="6" rx="3" fill="#fca5a5" opacity=".7"/>
+          <!-- Wheels -->
+          <circle cx="20" cy="58" r="9" fill="#1e293b"/>
+          <circle cx="20" cy="58" r="5" fill="#475569"/>
+          <circle cx="20" cy="58" r="2.5" fill="#94a3b8"/>
+          <circle cx="52" cy="58" r="9" fill="#1e293b"/>
+          <circle cx="52" cy="58" r="5" fill="#475569"/>
+          <circle cx="52" cy="58" r="2.5" fill="#94a3b8"/>
+          <!-- Shine -->
+          <rect x="8" y="38" width="18" height="4" rx="2" fill="#ffffff" opacity=".15"/>
+        </svg></div>
+        <div class="cat-name">Automotive</div>
+      </div>
+      <!-- Baby -->
+      <div class="category-card" onclick="showPage('listing')">
+        <div class="cat-icon"><svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bottle-g" x1="26" y1="8" x2="46" y2="66" gradientUnits="userSpaceOnUse"><stop stop-color="#fce7f3"/><stop offset="1" stop-color="#fbcfe8"/></linearGradient>
+            <filter id="bottle-shadow"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#ec4899" flood-opacity=".4"/></filter>
+          </defs>
+          <!-- Nipple -->
+          <ellipse cx="36" cy="10" rx="5" ry="7" fill="#f9a8d4"/>
+          <!-- Collar -->
+          <rect x="28" y="14" width="16" height="6" rx="3" fill="#ec4899"/>
+          <!-- Bottle body -->
+          <rect x="24" y="20" width="24" height="46" rx="10" fill="url(#bottle-g)" filter="url(#bottle-shadow)"/>
+          <!-- Measurement lines -->
+          <rect x="36" y="28" width="8" height="1.5" rx=".75" fill="#ec4899" opacity=".5"/>
+          <rect x="36" y="34" width="8" height="1.5" rx=".75" fill="#ec4899" opacity=".5"/>
+          <rect x="36" y="40" width="8" height="1.5" rx=".75" fill="#ec4899" opacity=".5"/>
+          <rect x="36" y="46" width="8" height="1.5" rx=".75" fill="#ec4899" opacity=".5"/>
+          <rect x="36" y="52" width="8" height="1.5" rx=".75" fill="#ec4899" opacity=".5"/>
+          <!-- Liquid inside -->
+          <rect x="26" y="44" width="20" height="20" rx="0" fill="#fde68a" opacity=".5"/>
+          <rect x="24" y="52" width="24" height="14" rx="10" fill="#fde68a" opacity=".5"/>
+          <!-- Shine -->
+          <rect x="26" y="22" width="5" height="38" rx="2.5" fill="#ffffff" opacity=".35"/>
+          <!-- Stars decoration -->
+          <text x="29" y="36" font-size="8" fill="#ec4899" opacity=".6">★</text>
+        </svg></div>
+        <div class="cat-name">Baby</div>
+      </div>
+      <!-- Pet Supplies -->
+      <div class="category-card" onclick="showPage('listing')">
+        <div class="cat-icon"><svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="paw-g" x1="10" y1="10" x2="62" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#fb923c"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
+            <filter id="paw-shadow"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#ea580c" flood-opacity=".4"/></filter>
+          </defs>
+          <!-- Main paw pad -->
+          <path d="M36 30C26 30 18 38 18 48C18 56 26 62 36 62C46 62 54 56 54 48C54 38 46 30 36 30Z" fill="url(#paw-g)" filter="url(#paw-shadow)"/>
+          <!-- Inner paw details -->
+          <ellipse cx="30" cy="50" rx="4" ry="5" fill="#c2410c" opacity=".5"/>
+          <ellipse cx="42" cy="50" rx="4" ry="5" fill="#c2410c" opacity=".5"/>
+          <ellipse cx="36" cy="56" rx="5" ry="4" fill="#c2410c" opacity=".5"/>
+          <!-- Toe beans -->
+          <ellipse cx="22" cy="22" rx="7" ry="9" fill="url(#paw-g)"/>
+          <ellipse cx="34" cy="16" rx="7" ry="9" fill="url(#paw-g)"/>
+          <ellipse cx="46" cy="16" rx="7" ry="9" fill="url(#paw-g)"/>
+          <ellipse cx="58" cy="22" rx="7" ry="9" fill="url(#paw-g)"/>
+          <!-- Shine -->
+          <ellipse cx="30" cy="36" rx="5" ry="7" fill="#ffffff" opacity=".2" transform="rotate(-10 30 36)"/>
+        </svg></div>
+        <div class="cat-name">Pet Supplies</div>
+      </div>
+      <!-- Music -->
+      <div class="category-card" onclick="showPage('listing')">
+        <div class="cat-icon"><svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="headphone-g" x1="10" y1="10" x2="62" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+            <linearGradient id="ear-pad" x1="8" y1="38" x2="22" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+            <filter id="headphone-shadow"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#6d28d9" flood-opacity=".5"/></filter>
+          </defs>
+          <!-- Band -->
+          <path d="M16 36C16 22 24 12 36 12C48 12 56 22 56 36" stroke="url(#headphone-g)" stroke-width="6" fill="none" stroke-linecap="round" filter="url(#headphone-shadow)"/>
+          <!-- Band highlight -->
+          <path d="M18 34C18 22 25 14 36 14C47 14 54 22 54 34" stroke="#c4b5fd" stroke-width="2" fill="none" stroke-linecap="round" opacity=".4"/>
+          <!-- Left ear cup -->
+          <rect x="6" y="36" width="18" height="24" rx="9" fill="url(#headphone-g)"/>
+          <rect x="8" y="38" width="14" height="20" rx="7" fill="url(#ear-pad)"/>
+          <ellipse cx="15" cy="48" rx="5" ry="6" fill="#4c1d95" opacity=".4"/>
+          <ellipse cx="13" cy="44" rx="2.5" ry="3" fill="#ffffff" opacity=".25"/>
+          <!-- Right ear cup -->
+          <rect x="48" y="36" width="18" height="24" rx="9" fill="url(#headphone-g)"/>
+          <rect x="50" y="38" width="14" height="20" rx="7" fill="url(#ear-pad)"/>
+          <ellipse cx="57" cy="48" rx="5" ry="6" fill="#4c1d95" opacity=".4"/>
+          <ellipse cx="55" cy="44" rx="2.5" ry="3" fill="#ffffff" opacity=".25"/>
+          <!-- Music note -->
+          <text x="36" y="40" font-size="14" fill="#fbbf24" font-weight="bold" text-anchor="middle" dominant-baseline="middle">♪</text>
+        </svg></div>
+        <div class="cat-name">Music</div>
+      </div>
     </div>
   </div>
 
@@ -898,12 +1568,12 @@ footer{background:#111827;color:#d1d5db;padding:3rem 2rem 1.5rem}
   <div class="detail-layout">
     <!-- Gallery -->
     <div class="gallery-col">
-      <div class="gallery-main" id="main-gallery-img" title="Click to zoom">📱</div>
+      <div class="gallery-main" id="main-gallery-img" title="Click to zoom"><img src="assets/image.png" alt="Product" style="width:100%;height:100%;object-fit:contain;border-radius:var(--radius2)"></div>
       <div class="gallery-thumbs">
-        <div class="gallery-thumb active" onclick="selectThumb(this,'📱')">📱</div>
-        <div class="gallery-thumb" onclick="selectThumb(this,'📷')">📷</div>
-        <div class="gallery-thumb" onclick="selectThumb(this,'🔋')">🔋</div>
-        <div class="gallery-thumb" onclick="selectThumb(this,'⚙️')">⚙️</div>
+        <div class="gallery-thumb active" onclick="selectThumb(this,'img')"><img src="assets/image.png" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:8px"></div>
+        <div class="gallery-thumb" onclick="selectThumb(this,'emoji','📷')">📷</div>
+        <div class="gallery-thumb" onclick="selectThumb(this,'emoji','🔋')">🔋</div>
+        <div class="gallery-thumb" onclick="selectThumb(this,'emoji','⚙️')">⚙️</div>
       </div>
     </div>
     <!-- Info -->
@@ -1478,22 +2148,31 @@ function updateQty(delta) {
   qty = Math.max(1, qty + delta);
   document.getElementById('qty-val').value = qty;
 }
-function selectThumb(el, emoji) {
+function selectThumb(el, type, emoji) {
   document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
   el.classList.add('active');
-  document.getElementById('main-gallery-img').textContent = emoji;
+  const main = document.getElementById('main-gallery-img');
+  if (type === 'img') {
+    main.innerHTML = '<img src="assets/image.png" alt="Product" style="width:100%;height:100%;object-fit:contain;border-radius:var(--radius2)">';
+  } else {
+    main.innerHTML = emoji;
+  }
 }
 
 // =====================
 // HERO SLIDER
 // =====================
 let currentSlide = 0;
+const SLIDE_COUNT = 3;
 function goSlide(n) {
   document.querySelectorAll('.hero-slide').forEach((s,i) => s.classList.toggle('active', i === n));
   document.querySelectorAll('.hero-dot').forEach((d,i) => d.classList.toggle('active', i === n));
   currentSlide = n;
+  const bar = document.getElementById('heroProgressBar');
+  if (bar) bar.style.width = ((n + 1) / SLIDE_COUNT * 100) + '%';
 }
-setInterval(() => goSlide((currentSlide + 1) % 3), 5000);
+goSlide(0);
+setInterval(() => goSlide((currentSlide + 1) % SLIDE_COUNT), 5000);
 
 // =====================
 // ACCOUNT
